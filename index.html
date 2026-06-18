@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harjutus 3 - ToDo Client</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-shape shape-a"></div>
+    <div class="background-shape shape-b"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Hajusrakendused</p>
+          <h1>Task Board</h1>
+        </div>
+        <div class="auth-state" id="authState">Not signed in</div>
+      </header>
+
+      <p id="globalMessage" class="message" role="status" aria-live="polite"></p>
+
+      <section class="card auth-card" id="authCard">
+        <div class="split-title">
+          <h2>Sign in</h2>
+          <p>or create a new account</p>
+        </div>
+
+        <div class="auth-grid">
+          <form id="loginForm" class="panel" autocomplete="on">
+            <h3>Login</h3>
+            <label>
+              Username
+              <input name="username" type="text" required maxlength="64" />
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" required />
+            </label>
+            <button type="submit">Login</button>
+          </form>
+
+          <form id="registerForm" class="panel" autocomplete="on">
+            <h3>Register</h3>
+            <label>
+              Username
+              <input name="username" type="text" required maxlength="64" />
+            </label>
+            <label>
+              First name
+              <input name="firstname" type="text" maxlength="64" />
+            </label>
+            <label>
+              Last name
+              <input name="lastname" type="text" maxlength="64" />
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" required />
+            </label>
+            <button type="submit">Create account</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card tasks-card hidden" id="tasksCard">
+        <div class="tasks-header">
+          <h2>Your tasks</h2>
+          <button id="logoutButton" class="secondary" type="button">Logout</button>
+        </div>
+
+        <form id="createTaskForm" class="create-task">
+          <label>
+            Title
+            <input name="title" type="text" maxlength="255" required />
+          </label>
+          <label>
+            Description
+            <textarea name="desc" rows="2" maxlength="1000"></textarea>
+          </label>
+          <div class="form-actions">
+            <button id="createTaskPrimary" type="submit">Add task</button>
+            <button id="cancelEditButton" class="secondary hidden" type="button">Cancel edit</button>
+          </div>
+        </form>
+
+        <ul id="tasksList" class="tasks-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <li class="task-item">
+        <label class="task-check">
+          <input type="checkbox" class="task-done" />
+          <span>Done</span>
+        </label>
+
+        <div class="task-body">
+          <h3 class="task-title"></h3>
+          <p class="task-desc"></p>
+        </div>
+
+        <div class="task-actions">
+          <button type="button" class="secondary edit-task">Edit</button>
+          <button type="button" class="danger delete-task">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
